@@ -19,7 +19,8 @@ Buatkan halaman **Katalog Inovasi dan Status HKI** dengan tata letak bersih dan 
 - Grid kartu inovasi responsif (3 kolom di desktop 1366px, 1 kolom di mobile 360px) yang menampilkan thumbnail, judul inovasi, nama inventor, nomor pendaftaran, tanggal pengajuan, dan badge status HKI dengan warna berbeda (hijau untuk Granted, biru untuk Terdaftar, kuning untuk Diajukan, abu-abu untuk Draft, merah untuk Ditolak).
 - Pagination rapi di bagian bawah.
 
-## Prompt 3: Halaman Detail Inovasi & Dashboard Admin CRUD
-Buatkan dua tampilan:
+## Prompt 3: Detail Inovasi, Dashboard Admin & Login
+Buatkan tiga tampilan, masing-masing responsif di 360px dan 1366px, dengan gaya yang sama seperti Prompt 1:
 1. **Detail Inovasi (Publik):** Gambar inovasi, judul, badge status HKI, informasi inventor, jenis HKI, nomor pendaftaran, tanggal pengajuan, deskripsi lengkap, dan tombol kembali ke katalog.
 2. **Dashboard Admin (CRUD `innovations`):** Sidebar menu ringkas, 4 kartu statistik status HKI, tabel daftar inovasi dengan tombol Tambah Inovasi, Edit, dan Hapus, serta modal/form tambah data inovasi.
+3. **Login Admin:** Kartu login di tengah layar berisi logo, input email, input password, tombol Masuk, dan pesan error jika login gagal.
