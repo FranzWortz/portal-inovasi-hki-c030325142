@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Announcement;
+use App\Models\Facility;
 use App\Models\Innovation;
+use App\Models\News;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -29,8 +32,27 @@ class PublicPortalController extends Controller
             ->whereIn('status', ['Terdaftar', 'Granted'])
             ->count();
 
+        $latestNews = News::query()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(2)
+            ->get();
+
+        $latestAnnouncements = Announcement::query()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get();
+
+        $facilities = Facility::query()
+            ->orderBy('id')
+            ->get();
+
         return view('public.home', [
             'latestInnovations' => $latestInnovations,
+            'latestNews' => $latestNews,
+            'latestAnnouncements' => $latestAnnouncements,
+            'facilities' => $facilities,
             'stats' => [
                 'total' => $totalInnovations,
                 'granted_patents' => $grantedPatents,

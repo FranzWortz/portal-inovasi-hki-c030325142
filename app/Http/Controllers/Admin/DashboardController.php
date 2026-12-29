@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Announcement;
+use App\Models\Facility;
 use App\Models\Innovation;
+use App\Models\News;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -46,6 +49,11 @@ class DashboardController extends Controller
             'statusStats' => $statusStats,
             'ipTypeStats' => $ipTypeStats,
             'recentInnovations' => $recentInnovations,
+            'contentStats' => [
+                'news' => News::query()->count(),
+                'announcements' => Announcement::query()->count(),
+                'facilities' => Facility::query()->count(),
+            ],
         ]);
     }
 }

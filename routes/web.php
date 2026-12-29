@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\InnovationController;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PublicPortalController;
 use Illuminate\Support\Facades\Route;
@@ -23,4 +26,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('/innovations/{innovation}/status', [InnovationController::class, 'updateStatus'])
         ->name('innovations.status');
     Route::resource('innovations', InnovationController::class);
+    Route::resource('news', NewsController::class);
+    Route::resource('announcements', AnnouncementController::class)->except(['show']);
+    Route::resource('facilities', FacilityController::class)->except(['show']);
 });

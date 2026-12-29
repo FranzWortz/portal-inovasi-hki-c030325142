@@ -105,39 +105,37 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-                    <img src="{{ asset('images/news_patent_workshop.jpg') }}" alt="Klinik Penulisan Deskripsi Paten" loading="lazy" class="w-full h-40 md:h-44 object-cover">
-                    <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                        <span class="font-label text-label-md text-light-secondary">12 Mei 2025 · Berita</span>
-                        <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Klinik Penulisan Deskripsi Paten untuk Dosen Peneliti</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Pendampingan intensif penyusunan klaim paten sederhana dan paten biasa bersama konsultan DJKI.</p>
-                    </div>
-                </article>
-
-                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-                    <img src="{{ asset('images/news_incubator_demo.jpg') }}" alt="Demo Day Inkubator Bisnis Teknologi" loading="lazy" class="w-full h-40 md:h-44 object-cover">
-                    <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-                        <span class="font-label text-label-md text-light-secondary">04 Mei 2025 · Kegiatan</span>
-                        <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Demo Day Tenant Inkubator Bisnis Teknologi 2025</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Sebanyak 14 tim startup binaan kampus mempresentasikan purwarupa produk di hadapan mitra industri.</p>
-                    </div>
-                </article>
+                @forelse ($latestNews as $item)
+                    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy" class="w-full h-40 md:h-44 object-cover">
+                        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                            <span class="font-label text-label-md text-light-secondary">{{ $item->formattedPublishedDate() }} · Berita</span>
+                            <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">{{ $item->title }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ \Illuminate\Support\Str::limit(strip_tags($item->content), 120) }}</p>
+                        </div>
+                    </article>
+                @empty
+                    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-center h-full md:col-span-2">
+                        <p class="font-body text-body-md text-light-on-surface-variant">Belum ada berita yang dipublikasikan.</p>
+                    </article>
+                @endforelse
 
                 <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
                     <div class="flex flex-col gap-gutter-md">
                         <span class="font-label text-label-md text-light-primary">Pengumuman Resmi</span>
                         <div class="flex flex-col gap-gutter-md divide-y divide-light-outline-variant">
-                            <div class="flex flex-col gap-gutter-xs">
-                                <span class="font-label text-label-sm text-light-secondary">Batas Akhir: 30 Jun 2025</span>
-                                <h4 class="font-title text-title-md text-light-on-surface">Pembukaan Insentif Pendaftaran Paten &amp; Hak Cipta Gelombang II</h4>
-                            </div>
-                            <div class="pt-gutter-md flex flex-col gap-gutter-xs">
-                                <span class="font-label text-label-sm text-light-secondary">22 Mei 2025</span>
-                                <h4 class="font-title text-title-md text-light-on-surface">Sosialisasi Skema Lisensi &amp; Komersialisasi Produk Riset</h4>
-                            </div>
+                            @forelse ($latestAnnouncements as $announcement)
+                                <div class="{{ $loop->first ? '' : 'pt-gutter-md' }} flex flex-col gap-gutter-xs">
+                                    <span class="font-label text-label-sm text-light-secondary">{{ $announcement->formattedPublishedDate() }}</span>
+                                    <h4 class="font-title text-title-md text-light-on-surface">{{ $announcement->title }}</h4>
+                                    <p class="font-body text-body-md text-light-on-surface-variant">{{ \Illuminate\Support\Str::limit(strip_tags($announcement->content), 90) }}</p>
+                                </div>
+                            @empty
+                                <p class="font-body text-body-md text-light-on-surface-variant">Belum ada pengumuman.</p>
+                            @endforelse
                         </div>
                     </div>
-                    <a href="{{ route('catalog.index') }}" class="font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">Lihat Jadwal Layanan →</a>
+                    <a href="{{ route('catalog.index') }}" class="font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors">Lihat Katalog Inovasi →</a>
                 </article>
             </div>
         </div>
@@ -191,29 +189,19 @@
         <div id="fasilitas" class="flex flex-col gap-gutter-md pt-gutter-md scroll-mt-20 lg:scroll-mt-24">
             <h2 class="font-headline text-headline-md md:text-headline-lg text-light-primary">Fasilitas Pendukung</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-                    <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-                        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
-                    </div>
-                    <h3 class="font-headline text-headline-sm text-light-primary">Sentra HKI</h3>
-                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Layanan penelusuran paten, konsultasi drafting klaim, serta pengajuan dokumen HKI ke DJKI.</p>
-                </article>
-
-                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-                    <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-                        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">rocket_launch</span>
-                    </div>
-                    <h3 class="font-headline text-headline-sm text-light-primary">Inkubator Bisnis</h3>
-                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Ruang kerja kolaboratif, mentoring model bisnis, dan akses pendanaan awal bagi tenant startup kampus.</p>
-                </article>
-
-                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
-                    <div class="w-11 h-11 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
-                        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">science</span>
-                    </div>
-                    <h3 class="font-headline text-headline-sm text-light-primary">Ruang Riset Terpadu</h3>
-                    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Laboratorium purwarupa cepat, fabrikasi digital, dan pengujian produk lintas disiplin ilmu.</p>
-                </article>
+                @forelse ($facilities as $facility)
+                    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+                        <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" loading="lazy" class="w-full h-40 md:h-44 object-cover">
+                        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                            <h3 class="font-headline text-headline-sm text-light-primary">{{ $facility->name }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ $facility->description }}</p>
+                        </div>
+                    </article>
+                @empty
+                    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:col-span-3">
+                        <p class="font-body text-body-md text-light-on-surface-variant">Belum ada data fasilitas.</p>
+                    </article>
+                @endforelse
             </div>
         </div>
     </section>

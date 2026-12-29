@@ -35,6 +35,18 @@
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
                         <span>Data Inovasi</span>
                     </a>
+                    <a href="{{ route('admin.news.index') }}" @click="close()" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg transition-colors {{ request()->routeIs('admin.news.*') ? 'bg-light-secondary text-light-on-secondary' : 'text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary' }}">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+                        <span>Berita</span>
+                    </a>
+                    <a href="{{ route('admin.announcements.index') }}" @click="close()" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg transition-colors {{ request()->routeIs('admin.announcements.*') ? 'bg-light-secondary text-light-on-secondary' : 'text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary' }}">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+                        <span>Pengumuman</span>
+                    </a>
+                    <a href="{{ route('admin.facilities.index') }}" @click="close()" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded font-label text-label-lg transition-colors {{ request()->routeIs('admin.facilities.*') ? 'bg-light-secondary text-light-on-secondary' : 'text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary' }}">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+                        <span>Fasilitas</span>
+                    </a>
                     <a href="{{ route('catalog.index') }}" target="_blank" rel="noopener noreferrer" @click="close()" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
                         <span>Lihat Portal Publik</span>

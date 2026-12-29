@@ -22,6 +22,11 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        $this->call(InnovationSeeder::class);
+        $this->call([
+            InnovationSeeder::class,
+            NewsSeeder::class,
+            AnnouncementSeeder::class,
+            FacilitySeeder::class,
+        ]);
     }
 }

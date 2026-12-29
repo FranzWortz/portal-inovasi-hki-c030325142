@@ -52,6 +52,30 @@
         @endforeach
     </section>
 
+    <section aria-label="Ringkasan konten portal" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <a href="{{ route('admin.news.index') }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-secondary hover:shadow-sm transition-all">
+            <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant">Berita</span>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">{{ $contentStats['news'] }}</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">newspaper</span>
+        </a>
+        <a href="{{ route('admin.announcements.index') }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-secondary hover:shadow-sm transition-all">
+            <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant">Pengumuman</span>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">{{ $contentStats['announcements'] }}</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">campaign</span>
+        </a>
+        <a href="{{ route('admin.facilities.index') }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-secondary hover:shadow-sm transition-all">
+            <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant">Fasilitas</span>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">{{ $contentStats['facilities'] }}</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">apartment</span>
+        </a>
+    </section>
+
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <h2 class="font-headline text-headline-sm text-light-primary">Distribusi Jenis HKI</h2>
